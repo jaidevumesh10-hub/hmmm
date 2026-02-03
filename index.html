@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 
+               "SF Pro Display", "SF Pro Text",
+               system-ui, Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1, h2 {
+  font-weight: 700;
+  color: #b30059;
+}
+
+button {
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 12px 25px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ❤️ Heartbeat */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.2); }
+  70% { transform: scale(1); }
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+  animation: heartbeat 1.5s infinite;
+}
+
+#noBtn {
+  background: #444;
+  color: white;
+  position: absolute;
+}
+
+/* 💬 NO message styling */
+#message {
+  margin-top: 90px;        /* ⬇️ pushed down */
+  font-size: 2rem;         /* 🔥 bigger */
+  font-weight: 700;
+  color: #800040;
+}
+
+/* Fade */
+.fade {
+  opacity: 0;
+  animation: fadeIn 1.2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Dancing animals */
+.dance {
+  font-size: 3rem;
+  display: inline-block;
+  animation: dance 0.8s infinite alternate;
+  margin: 10px;
+}
+
+@keyframes dance {
+  from { transform: rotate(-10deg) translateY(0); }
+  to { transform: rotate(10deg) translateY(-15px); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="content">
+  <h1>WILL YOU BE MY VALENTINE, DURVA? 💕</h1>
+  <button id="yesBtn">YES ❤️</button>
+  <button id="noBtn">❌ NO</button>
+  <div id="message"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const content = document.getElementById("content");
+
+const noMessages = [
+  "Are you sure? 🥺",
+  "Think again 💭",
+  "ok 🙄",
+  "thik.",
+  "dikh raha",
+  "nikal :(",
+  "thik kiss nai dunga",
+  "nai aunga milne :(",
+  "🥺🥺🥺🥺🥺"
+];
+
+let noClicks = 0;
+const MAX_NO = 9;
+
+/* NO button logic */
+noBtn.addEventListener("click", () => {
+  if (noClicks >= MAX_NO) {
+    message.innerText = "Bas bas 😤 NO option expired";
+    noBtn.style.opacity = "0.3";
+    noBtn.disabled = true;
+    return;
+  }
+
+  message.innerText = noMessages[noClicks];
+  noClicks++;
+
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+
+  yesBtn.style.transform = `scale(${1 + noClicks * 0.15})`;
+});
+
+/* YES button logic */
+yesBtn.addEventListener("click", () => {
+
+  /* 🚨 Early YES */
+  if (noClicks < 5) {
+    content.innerHTML = `
+      <h1 class="fade">
+        ITNE JALDI YES BHI KARDIYA? 😱😱😱<br>
+        HAWW 😳
+      </h1>
+    `;
+    return;
+  }
+
+  /* 🎬 Cinematic flow */
+  content.innerHTML = "";
+
+  const angry = document.createElement("h1");
+  angry.className = "fade";
+  angry.style.color = "#000";
+  angry.innerHTML = "ABHI KYU YES PRESS KIYA? 😤<br>JA ABH BHAD ME";
+  content.appendChild(angry);
+
+  setTimeout(() => {
+    const joke = document.createElement("h1");
+    joke.className = "fade";
+    joke.innerHTML = "YAYAYAYYA 😭💖<br>JOKE YAWR 😌";
+    content.appendChild(joke);
+  }, 5000);
+
+  setTimeout(() => {
+    const animals = document.createElement("div");
+    animals.className = "fade";
+    animals.innerHTML = `
+      <span class="dance">🐱</span>
+      <span class="dance">🐶</span>
+      <span class="dance">🐱</span>
+      <span class="dance">🐶</span>
+      <span class="dance">🐾</span>
+    `;
+    content.appendChild(animals);
+  }, 7500);
+
+  setTimeout(() => {
+    const end = document.createElement("h2");
+    end.className = "fade";
+    end.innerHTML = `
+      CHAL AB REACTION DE<br>
+      TEXT PE YA CALL PE 👅👅<br><br>
+      <span style="font-size:1rem;">from ya love jai &lt;3!</span>
+    `;
+    content.appendChild(end);
+  }, 9500);
+});
+
+/* Floating hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
